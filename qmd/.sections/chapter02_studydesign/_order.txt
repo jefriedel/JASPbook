@@ -1,0 +1,9 @@
+intro
+sec-measurement
+sec-scales
+sec-reliability
+sec-ivdv
+sec-researchdesigns
+sec-validity
+confounds-artefacts-and-other-threats-to-validity
+summary

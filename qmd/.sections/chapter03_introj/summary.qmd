@@ -1,0 +1,17 @@
+## Summary
+
+Every book that tries to teach a new statistical software program to novices has to cover roughly the same topics, and in roughly the same order. Ours is no exception, and so in the grand tradition of doing it just the same way everyone else did it, this chapter covered the following topics:
+
+- @sec-gettingjasp. We downloaded and installed JASP, and started it up.
+
+- @sec-analyses. We very briefly oriented to the part of JASP where analyses are done and results appear, but then deferred this until later in the book.
+
+- @sec-load. We saw how to load data files (formatted as files) in JASP.
+
+- @sec-spreadsheet. We spent more time looking at the spreadsheet part of JASP, and considered different variable types, and briefly mentioned how to compute new variables.
+
+- @sec-coercion. And saw that sometimes we need to coerce data from one type to another.
+
+- @sec-quittingjasp. Finally, we looked at good practice in terms of saving your data set and analyses when you have finished and are about to quit JASP.
+
+We still haven't arrived at anything that resembles data analysis. Maybe the next chapter will get us a bit closer!

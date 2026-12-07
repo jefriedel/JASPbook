@@ -7,6 +7,8 @@ book:
     - index.qmd
     - qmd/abstract.qmd
     - qmd/chapter01_whystats.qmd
+    - qmd/chapter02_methods.qmd
+    - qmd/chapter03_probability.qmd
 bibliography: tex/refs.bib
 filters:
   - styles/keyterms.lua        # key-term colour + glossary.yml definitions
@@ -15,5 +17,7 @@ format:
     theme: cosmo
     css: styles/html-style.css
     include-after-body: styles/keyterms.html   # hover popups for key terms
+    format:
+    reference-location: margin
   typst:
     include-in-header: styles/typst-style.typ

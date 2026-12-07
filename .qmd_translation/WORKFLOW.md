@@ -14,6 +14,21 @@ This file lives in `.qmd_translation/`; Quarto ignores folders starting with `.`
 - Remotes: `origin` = my fork, `upstream` = tomfaulkenberry/JASPbook (branch **master**).
 - All commands are run from the repo root.
 
+## The app (instead of typing commands)
+
+Open `.qmd_translation/app.R` in Positron → **Run App**
+(or in R from the repo root: `shiny::runApp(".qmd_translation")`).
+
+| Tab | Does | Script behind it |
+|---|---|---|
+| 1 · Convert chapter | pick a `tex/` file → PNGs + convert + split; re-converting merges into my adopted sections | `eps_to_png.sh`, `rebuild_chapter.sh` |
+| 2 · Adopt section | pick chapter + section, type a name, optionally add the include line to a chapter file | `adopt.sh` |
+| 3 · My sections | table of my sections (source, edited?, where included); rename (`git mv` + fixes includes); delete | git |
+| 4 · Upstream & checks | pull upstream, git status, undefined key terms, leftover-LaTeX scan | `pull_upstream.sh`, `keyterms_missing.sh` |
+
+Every action shows the exact command and its output in the tab's log.
+Committing is still done by me (Positron's Source Control panel or `git commit`).
+
 ## Folder layout
 
 | Path | What it is | Edit? |
@@ -34,6 +49,7 @@ Folders starting with `.` or `_` are not rendered by Quarto; sections appear onl
 ```bash
 .qmd_translation/eps_to_png.sh img/<folder>          # make PNGs for its figures (skips existing)
 .qmd_translation/tex_to_qmd.sh chapter10_chisquare    # → qmd/.raw/ and qmd/.sections/
+.qmd_translation/rebuild_chapter.sh chapter10_chisquare # same, but also merges into sections I already adopted
 cat qmd/.sections/chapter10_chisquare/_order.txt      # see the section names
 ```
 
@@ -47,9 +63,13 @@ What `tex_to_qmd.sh` does to the LaTeX (on a temp copy) before pandoc:
 - removes `\cline{2-3}` (otherwise "2-3" appears as text in tables)
 - `fix-images.lua`: image extension → `.png`; drops `[t]` placement (also forces raw HTML)
 - `crossrefs.lua`: LaTeX labels/refs → Quarto cross-refs, so numbering is automatic:
-  - `{#fig-x}`, `{#tab-x}`, headings `{#sec-x}` (chapters use `sec-` too)
+  - `{#fig-x}`, `{#tbl-x}` (Quarto's table prefix is `tbl-`), headings `{#sec-x}` (chapters use `sec-` too)
   - `Figure~\ref{fig:x}` → `@fig-x` (Quarto writes "Figure 2.1"); other refs → `[-@sec-x]` (number only)
   - refs into chapters not converted yet show as `?@sec-x` + a warning until that chapter is in the book
+
+- `footnotes.lua`: footnotes become inline `^[text]` so each section file holds its own notes
+  (pandoc otherwise puts all of them at the end of the chapter → the last section file).
+  Multi-paragraph notes stay `[^n]`, placed right after their paragraph.
 
 Checking a converted chapter for leftovers:
 
@@ -59,6 +79,21 @@ grep -n -o '\\[a-zA-Z]\+' $f | sort -u     # LaTeX commands left as text (ignore
 grep -n '{=latex}\|<[a-z]\+[ >]' $f         # raw LaTeX / HTML blocks
 grep -n 'reference-type\|label="' $f        # unconverted refs/labels
 quarto render --to html 2>&1 | grep WARN    # unresolved refs / citations
+```
+
+Multi-panel figures (LaTeX `figure` with the images in a `tabular`) still come out as raw HTML
+`<figure><table><img>…`. Quarto doesn't number those, so `@fig-…` refs to them don't resolve, and Typst/PDF
+drops them. The raw-HTML grep above finds them. Rewrite each one by hand as a subfigure, and give the panels the
+ids the text already uses (pandoc turns "Figure~\ref{fig:x}a" into `@fig-xa`):
+
+```markdown
+::: {#fig-x layout-ncol=2}
+![](../img/folder/left.png){#fig-xa width=7cm fig-alt="What panel a shows"}
+
+![](../img/folder/right.png){#fig-xb width=7cm fig-alt="What panel b shows"}
+
+Caption text, with math as $\theta$.
+:::
 ```
 
 ## Working on sections
@@ -99,6 +134,15 @@ git mv qmd/_sections/chisq-goodness-of-fit.qmd qmd/_sections/gof.qmd
 
 - Pieces: `styles/keyterms.lua` (render filter), `styles/keyterms.html` (popup script, uses
   Quarto's built-in tippy.js), CSS in `styles/html-style.css`, `keyterm()` in `styles/typst-style.typ`.
+
+## Editing: source mode + preview (not the visual editor)
+
+- Edit section files in **source mode**, with `quarto preview qmd/<chapter>.qmd` open
+  alongside — it re-renders on every save, so I still see the formatted result.
+- Why not the visual editor: on save it rewrites the *whole file* in its own style
+  (re-padded tables, different escaping, etc.). Every one of those changes differs from the
+  merge base, so upstream pulls produce many more conflicts.
+- If I do use it on a file: commit first, save once, check `git diff`, and keep it if the diff is small.
 
 ## Previewing
 
@@ -164,3 +208,5 @@ Notes:
   (only warning: `@sec-housingpriceexample`, which lives in a chapter not converted yet).
 - 2026-11-24 — Key terms: `[term]{.keyterm}` + `glossary.yml` popups. Rebuilt ch01 + ch09 bases;
   merged the converter change into `01-intro`, `01-whywhywhy` with `git merge-file`.
+- 2026-11-24 — Footnotes → inline `^[...]` (`footnotes.lua`); before this, all ch01 notes sat in
+  `01_research_methods.qmd` and the visual editor would have dropped them. Rebuilt ch01 + ch09, merged into `01_*`.

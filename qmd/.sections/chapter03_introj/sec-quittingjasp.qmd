@@ -1,0 +1,8 @@
+## Quitting JASP {#sec-quittingjasp}
+
+There's one last thing I should cover in this chapter: how to quit JASP. It's not hard, just close the program the same way you would any other program. However, what you might want to do before you quit is save your work! There are two parts to this: saving any changes to the data set, and saving the analyses that you ran.
+
+It is good practice to save any changes to the data set as a *new* data set. That way you can always go back to the original data. To save any changes in JASP, select 'Export Data' from the 'File' tab, click 'Browse' and navigate to the directory location in which you want to save the file, and create a new file name for the changed data set.
+
+Alternatively, you can save *both* the changed data and any analyses you have undertaken by saving as a file. To do this, from the 'File' tab select 'Save as', click 'Browse' to navigate to the directory location in which you want to save the file, and type in a file name for this file. Remember to save the file in a location where you can find it again later. I usually create a new folder for specific data sets and analyses.
+

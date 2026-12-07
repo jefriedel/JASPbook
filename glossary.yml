@@ -10,10 +10,7 @@
 # Find terms that still need a definition:  .qmd_translation/keyterms_missing.sh
 
 belief bias effect: >-
-  DRAFT — The tendency to judge whether an argument is valid by whether its
-  conclusion seems believable, rather than by its logical structure.
+  — The tendency to judge whether an argument is valid by whether its conclusion seems believable, rather than by its logical structure.
 
 simpson's paradox: >-
-  DRAFT — A pattern that appears in every subgroup of the data reverses (or
-  disappears) when the subgroups are combined, usually because a third variable
-  is related to both.
+  — A pattern that appears in every subgroup of the data reverses (or disappears) when the subgroups are combined, usually because a third variable is related to both.

@@ -17,5 +17,6 @@ Navarro, D.J., Foxcroft, D.R., & Faulkenberry, T.J. (2025). *Learning Statistics
 - Converted from original LaTeX files into Quarto markdown files.
   - Modified styles where appropriate for accessibility.
 - Reorganized chapters to match PSYC 2231 course syllabus.
+- Keywords are often respelled in American English when they are introduced.
 
 

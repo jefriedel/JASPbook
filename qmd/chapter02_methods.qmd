@@ -1,0 +1,9 @@
+---
+title: "A Brief Introduction to Research Design"
+---
+
+{{< include _sections/02_intro.qmd >}}
+
+{{< include _sections/02_measurement.qmd >}}
+
+{{< include _sections/02_scales.qmd >}}

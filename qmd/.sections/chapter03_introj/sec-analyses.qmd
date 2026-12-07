@@ -1,0 +1,8 @@
+## Analyses {#sec-analyses}
+
+Analyses can be selected from several buttons along the top. Selecting an analysis will present an 'options panel' for that particular analysis, allowing you to assign different variables to different parts of the analysis, and select different options. At the same time, the results for the analysis will appear in the right 'Results panel' and will update in real-time as you make changes to the options.
+
+When you have the analysis set up correctly you can dismiss the analysis options by clicking the 'OK' button in the top right of the optional panel. If you wish to return to these options, you can click on the results that were produced. In this way, you can return to any analysis that you (or say, a colleague) created earlier.
+
+If you decide you no longer need a particular analysis, you can remove it with the results context menu. Clicking on the header of a specific results header (or clicking on the $\blacktriangledown$ symbol) will bring up a menu and by selecting 'Remove Analysis', the analysis can be removed. But more on this later. First, let's get some data into JASP.
+

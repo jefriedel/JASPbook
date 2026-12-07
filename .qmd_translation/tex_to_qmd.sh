@@ -12,7 +12,8 @@ root="${2:-qmd}"
 here="$(dirname "$0")"
 mkdir -p "$root/.raw"
 
-# pandoc doesn't understand \epsfig, so rewrite it as \includegraphics.
+# pandoc doesn't understand \epsfig, so rewrite it as \includegraphics (file= and width=
+# are picked out of the options in any order; height=, clip= etc. are dropped).
 # \begin{center}, \end{center} and \HR inside a figure make pandoc output raw HTML
 # instead of a markdown figure, so drop them. \cline{2-3} (partial table rule) would
 # otherwise leave "2-3" as text in the table.
@@ -20,7 +21,8 @@ mkdir -p "$root/.raw"
 # macros.tex (simplified custom macros like \keyterm, \FOOTNOTE) goes in front.
 tmp="$(mktemp -t "$name").tex"
 cat "$here/macros.tex" "tex/$name.tex" | perl -pe '
-  s/\\epsfig\{\s*file\s*=\s*([^,}]+?)\s*,.*?width\s*=\s*([^,}]+?)\s*\}/\\includegraphics[width=$2]{$1}/g;
+  s!\\epsfig\{([^}]*)\}! my $o=$1; my ($f)=$o=~/file\s*=\s*([^,}]+?)\s*(?:,|$)/; my ($w)=$o=~/width\s*=\s*([^,}]+?)\s*(?:,|$)/;
+     "\\includegraphics" . ($w ? "[width=$w]" : "") . "{$f}" !ge;
   s/\\(begin|end)\{center\}//g;
   s/^\s*\\HR\s*$//;
   s/\\cline\{[^}]*\}//g;
@@ -32,6 +34,7 @@ quarto pandoc "$tmp" -f latex -t markdown --wrap=none \
   --lua-filter="$here/fix-images.lua" \
   --lua-filter="$here/crossrefs.lua" \
   --lua-filter="$here/keyterms.lua" \
+  --lua-filter="$here/footnotes.lua" --reference-location=block \
   -o "$root/.raw/$name.qmd"
 
 rm "$tmp"

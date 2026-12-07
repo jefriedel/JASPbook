@@ -4,7 +4,7 @@
 -- and Typst doesn't fail on links to labels it can't find.
 --
 --   \label{fig:x} on a figure      ->  {#fig-x}
---   \label{tab:x} on a table       ->  {#tab-x}
+--   \label{tab:x} on a table       ->  {#tbl-x}  (Quarto's table prefix is tbl-, not tab-)
 --   \label{sec:x} / \label{ch:x}   ->  {#sec-x} on the heading  (Quarto uses sec- for chapters too)
 --   Figure~\ref{fig:x}             ->  @fig-x       (Quarto writes "Figure 2.1")
 --   Figures~\ref{fig:x}            ->  [-@fig-x]    (just the number, word kept)
@@ -14,12 +14,12 @@
 
 local NBSP = "\194\160"   -- non-breaking space (LaTeX ~), as UTF-8 bytes
 
-local kinds = { fig = "fig", tab = "tab", sec = "sec", ch = "sec" }
+local kinds = { fig = "fig", tab = "tbl", sec = "sec", ch = "sec" }
 
 -- words that Quarto adds itself, so we drop them from the text
 local prefix_words = {
   fig = { figure = true, ["fig."] = true },
-  tab = { table = true },
+  tbl = { table = true },
   sec = { section = true, chapter = true, ["sec."] = true, ["ch."] = true, ["chap."] = true },
 }
 

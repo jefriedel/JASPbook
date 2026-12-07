@@ -1,0 +1,8 @@
+intro
+sec-probstats
+sec-probmeaning
+sec-basicprobability
+sec-binomial
+sec-normal
+sec-otherdists
+summary

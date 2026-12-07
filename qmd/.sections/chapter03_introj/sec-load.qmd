@@ -1,0 +1,18 @@
+## Loading data in JASP {#sec-load}
+
+There are several different types of files that are likely to be relevant to us when doing data analysis. There are two in particular that are especially important from the perspective of this book:
+
+- *.jasp files* are those with a file extension. This is the standard kind of file that JASP uses to store data, and variables and analyses.
+
+- *Comma separated value (CSV) files* are those with a file extension. These are just regular old text files and they can be opened with many different software programs. It's quite typical for people to store data in csv files, precisely because they're so simple.
+
+### Importing data from CSV files
+
+One quite commonly used data format is the humble "comma separated value" file, also called a CSV file, and usually bearing the file extension . CSV files are just plain old-fashioned text files and what they store is basically just a table of data. This is illustrated in @fig-booksalescsv, which shows a file called that I've created. As you can see, each row represents the book sales data for one month. The first row doesn't contain actual data though, it has the names of the variables.
+
+![The data file. On the left I've opened the file using a spreadsheet program, which shows that the file is basically a table. On the right the same file is open in a standard text editor (the TextEdit program on a Mac), which shows how the file is formatted. The entries in the table are separated by commas.](../img/introj/booksalescsv.png){#fig-booksalescsv width="14cm"}
+
+Once you have a CSV file (either that you created or someone has given you), you open the file in JASP by clicking the File tab at the top left hand corner, select 'Open', and then choosing from the options presented. Most commonly, you will select 'Computer' and then 'Browse', which will then open a file browser specific to your operating system. If you're on a Mac, it'll look like the usual Finder window that you use to choose a file; on Windows it looks like an Explorer window. An example of what it looks like on a Mac is shown in @fig-fileopen. I'm assuming that you're familiar with your own computer, so you should have no problem finding the csv file that you want to import! Find the one you want, then click on the "Open" button.
+
+![A dialog box on a Mac asking you to select the CSV file JASP should try to import. Mac users will recognise this immediately -- it's the usual way in which a Mac asks you to find a file. Windows users won't see this, but instead will see the usual explorer window that Windows always gives you when it wants you to select a file.](../img/introj/openscreen.png){#fig-fileopen width="14cm"}
+

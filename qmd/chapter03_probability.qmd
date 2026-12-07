@@ -1,0 +1,22 @@
+
+---
+title: "Probability and Statistics"
+
+---
+
+
+{{< include _sections/03_intro.qmd >}}
+
+{{< include _sections/03_probstats.qmd >}}
+
+{{< include _sections/03_probmeaning.qmd >}}
+
+{{< include _sections/03_basicprobability.qmd >}}
+
+{{< include _sections/03_binomial.qmd >}}
+
+{{< include _sections/03_normal.qmd >}}
+
+{{< include _sections/03_otherdists.qmd >}}
+
+{{< include _sections/03_summary.qmd >}}
